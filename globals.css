@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html{scroll-behavior:smooth}
+body{@apply bg-cream font-body text-ink}
+.sunburst{background:repeating-conic-gradient(#FF8A1F 0 8deg,#FFB13B 8deg 16deg)}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.wig span span{transition:transform .2s,color .2s}
+.wig span span:hover{transform:translateY(-8px) rotate(-8deg);color:#FF2D55}
+.spin{animation:spin 14s linear infinite}
+.bob{animation:bob 4s ease-in-out infinite}
+.pop{transition:transform .25s}
+.pop:hover{transform:rotate(-5deg) scale(1.06)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .spin,.bob{animation:none}
+  .wig span span:hover,.pop:hover{transform:none}
+}
